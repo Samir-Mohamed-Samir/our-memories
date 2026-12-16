@@ -1,0 +1,1724 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ألبوم ذكرياتنا التفاعلي</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Romantic Arabic & Handwritten Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#f6efe2',
+            creamDark: '#efe4d0',
+            espresso: '#3d2c24',
+            espressoLight: '#6b5347',
+            roseSoft: '#d88c9a',
+            roseDeep: '#b55d6d',
+            sageLeaf: '#7b9075',
+            goldWarm: '#c59b5f'
+          },
+          fontFamily: {
+            ruqaa: ['"Aref Ruqaa"', 'serif'],
+            amiri: ['"Amiri"', 'serif'],
+            cairo: ['"Cairo"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Warm Kraft Paper Scrapbook Background */
+    body {
+      background-color: #f6efe2;
+      background-image:
+        radial-gradient(rgba(197, 155, 95, 0.14) 1px, transparent 0),
+        radial-gradient(rgba(61, 44, 36, 0.05) 1px, transparent 0),
+        linear-gradient(180deg, #f8f2e7 0%, #efe4d0 100%);
+      background-size: 36px 36px, 24px 24px, 100% 100%;
+      background-position: 0 0, 12px 12px, 0 0;
+      color: #3d2c24;
+      overflow-x: hidden;
+    }
+
+    /* Polaroid Frame Styling */
+    .polaroid-card {
+      background: #fffdf9;
+      padding: 12px 12px 24px 12px;
+      box-shadow: 0 10px 25px -5px rgba(61, 44, 36, 0.16), 0 4px 10px -2px rgba(61, 44, 36, 0.08);
+      border: 1px solid rgba(210, 196, 176, 0.55);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+      position: relative;
+    }
+
+    .polaroid-card:hover {
+      transform: scale(1.04) rotate(0deg) !important;
+      box-shadow: 0 22px 38px -8px rgba(61, 44, 36, 0.25), 0 8px 16px -4px rgba(181, 93, 109, 0.15);
+      z-index: 20;
+    }
+
+    /* Decorative Washi Tape */
+    .washi-tape {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(-2deg);
+      width: 82px;
+      height: 22px;
+      background-color: rgba(218, 195, 165, 0.78);
+      background-image: radial-gradient(rgba(255, 255, 255, 0.55) 1.5px, transparent 1.5px);
+      background-size: 8px 8px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      z-index: 10;
+      pointer-events: none;
+    }
+
+    .washi-tape.rose {
+      background-color: rgba(216, 140, 154, 0.55);
+      transform: translateX(-50%) rotate(2.5deg);
+    }
+
+    .washi-tape.sage {
+      background-color: rgba(123, 144, 117, 0.45);
+      transform: translateX(-50%) rotate(-3deg);
+    }
+
+    /* Fairy Lights Glow Animation */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.95; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .fairy-bulb {
+      animation: twinkle 3s infinite ease-in-out;
+    }
+
+    /* Floating Ambient Hearts */
+    @keyframes floatHeart {
+      0% { transform: translateY(100vh) scale(0.6) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.45; }
+      85% { opacity: 0.35; }
+      100% { transform: translateY(-10vh) scale(1.1) rotate(25deg); opacity: 0; }
+    }
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: floatHeart linear infinite;
+    }
+
+    /* Equalizer Bars Animation */
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 16px; }
+    }
+    .playing-bar {
+      animation: eqBar 0.7s infinite ease-in-out;
+    }
+
+    /* Preview & Viewer Mode Hides Edit Controls */
+    body.preview-mode .edit-only,
+    body.viewer-mode .edit-only {
+      display: none !important;
+    }
+    body.admin-mode .viewer-only {
+      display: none !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #efe4d0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c59b5f;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-cairo min-h-screen relative selection:bg-roseSoft/30 selection:text-espresso">
+
+  <!-- Floating Ambient Hearts Layer -->
+  <div id="floating-hearts-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0"></div>
+
+  <!-- Toast Notification Box -->
+  <div id="toast-box" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-4">
+    <div id="toast-msg" class="bg-espresso text-cream px-5 py-2.5 rounded-full shadow-xl border border-goldWarm/40 text-sm font-medium flex items-center gap-2">
+      <i class="fa-solid fa-heart text-roseSoft"></i>
+      <span>تم الحفظ بنجاح</span>
+    </div>
+  </div>
+
+  <!-- 2-User Login / Welcome Overlay Screen -->
+  <div id="welcome-screen" class="fixed inset-0 z-50 bg-cream/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-6 text-center transition-opacity duration-700 overflow-y-auto">
+    <!-- Decorative Top Fairy Wire SVG -->
+    <svg class="w-full max-w-2xl h-14 mb-2 text-goldWarm/60 shrink-0" viewBox="0 0 600 60" fill="none">
+      <path d="M0,10 Q150,55 300,20 T600,15" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="90" cy="31" r="4" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.2s"/>
+      <circle cx="210" cy="32" r="4" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.8s"/>
+      <circle cx="330" cy="18" r="4" fill="#ffd166" class="fairy-bulb" style="animation-delay: 1.4s"/>
+      <circle cx="470" cy="24" r="4" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.5s"/>
+    </svg>
+
+    <div class="max-w-md w-full bg-[#fffdf9] p-6 sm:p-8 rounded-3xl shadow-2xl border border-goldWarm/30 relative my-auto">
+      <!-- Corner Botanical SVG -->
+      <svg class="w-14 h-14 text-sageLeaf/50 absolute -top-4 -right-4 rotate-12 pointer-events-none" viewBox="0 0 64 64" fill="currentColor">
+        <path d="M32 6C28 18 18 24 10 26C18 28 26 34 30 46C34 34 42 28 50 26C42 24 36 18 32 6Z"/>
+        <circle cx="32" cy="52" r="3"/>
+      </svg>
+
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-roseSoft/15 flex items-center justify-center text-roseDeep text-2xl shadow-inner">
+        <i class="fa-solid fa-heart animate-pulse"></i>
+      </div>
+
+      <h1 id="intro-title" class="font-ruqaa text-3xl sm:text-4xl text-espresso mb-1">ألبوم ذكرياتنا</h1>
+      <p class="font-amiri text-lg text-espressoLight mb-5">
+        اختر حساب الدخول للمتابعة إلى عالمنا الخاص
+      </p>
+
+      <!-- Account Selector Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1.5 bg-cream rounded-2xl border border-goldWarm/20 mb-5">
+        <button type="button" id="tab-viewer-btn" class="py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-roseDeep text-white shadow cursor-pointer">
+          <i class="fa-solid fa-heart"></i>
+          <span>حسابها (متفرجة)</span>
+        </button>
+        <button type="button" id="tab-admin-btn" class="py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-espresso hover:bg-creamDark/60 cursor-pointer">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>حسابي (تعديل)</span>
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="space-y-3.5 text-right">
+        <div>
+          <label class="block text-xs font-bold text-espressoLight mb-1">اسم المستخدم (Username)</label>
+          <div class="relative">
+            <i class="fa-solid fa-user absolute right-3.5 top-1/2 -translate-y-1/2 text-goldWarm text-sm"></i>
+            <input type="text" id="login-username" value="her" required class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream/70 border border-goldWarm/30 text-espresso text-sm font-semibold outline-none focus:border-roseDeep transition" placeholder="اكتب اسم المستخدم..." />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-espressoLight mb-1">كلمة المرور (Password)</label>
+          <div class="relative">
+            <i class="fa-solid fa-lock absolute right-3.5 top-1/2 -translate-y-1/2 text-goldWarm text-sm"></i>
+            <input type="password" id="login-password" value="love" required class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-cream/70 border border-goldWarm/30 text-espresso text-sm font-semibold outline-none focus:border-roseDeep transition" placeholder="••••••" />
+          </div>
+        </div>
+
+        <p id="login-error-msg" class="hidden text-xs text-roseDeep font-bold text-center bg-roseSoft/10 py-2 rounded-lg">
+          اسم المستخدم أو كلمة المرور غير صحيحة!
+        </p>
+
+        <button type="submit" id="start-journey-btn" class="w-full py-3 rounded-full bg-gradient-to-l from-roseDeep to-roseSoft text-white font-bold text-base shadow-lg hover:shadow-roseSoft/40 hover:scale-[1.02] transition-all flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span id="login-submit-text">دخول لمشاهدة ذكرياتنا</span>
+          <i class="fa-solid fa-arrow-left text-sm"></i>
+        </button>
+      </form>
+
+      <!-- Quick Credentials Hint Box -->
+      <div class="mt-4 pt-3 border-t border-goldWarm/20 text-[11px] text-espressoLight flex flex-col gap-1">
+        <div class="flex items-center justify-between bg-cream/60 px-3 py-1.5 rounded-lg">
+          <span><strong class="text-roseDeep">حسابها (مشاهدة فقط):</strong> <code class="font-mono">her</code> / <code class="font-mono">love</code></span>
+          <button type="button" id="quick-fill-viewer" class="text-roseDeep underline font-bold cursor-pointer">تعبئة</button>
+        </div>
+        <div class="flex items-center justify-between bg-cream/60 px-3 py-1.5 rounded-lg">
+          <span><strong class="text-espresso">حسابك (تعديل كامل):</strong> <code class="font-mono">me</code> / <code class="font-mono">1234</code></span>
+          <button type="button" id="quick-fill-admin" class="text-espresso underline font-bold cursor-pointer">تعبئة</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Fairy Lights Banner -->
+  <div class="w-full overflow-hidden pointer-events-none relative z-10">
+    <svg class="w-full h-14 text-goldWarm/50" preserveAspectRatio="none" viewBox="0 0 1200 60" fill="none">
+      <path d="M0,8 Q300,55 600,18 T1200,12" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      <circle cx="150" cy="30" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.1s"/>
+      <circle cx="320" cy="34" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.6s"/>
+      <circle cx="510" cy="22" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 1.1s"/>
+      <circle cx="740" cy="26" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.4s"/>
+      <circle cx="960" cy="31" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 1.5s"/>
+      <circle cx="1110" cy="18" r="3.5" fill="#ffd166" class="fairy-bulb" style="animation-delay: 0.9s"/>
+    </svg>
+  </div>
+
+  <!-- Main Header & Scrapbook Title -->
+  <header class="max-w-6xl mx-auto px-4 pt-2 pb-6 text-center relative z-10">
+    <!-- Top Action Toolbar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 bg-[#fffdf9]/90 backdrop-blur-sm px-4 py-2.5 rounded-2xl shadow-sm border border-goldWarm/25 mb-8">
+      <!-- Left/Right Mode & Role Info -->
+      <div class="flex flex-wrap items-center gap-2">
+        <span id="current-role-badge" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-roseSoft/15 text-roseDeep flex items-center gap-1.5">
+          <i class="fa-solid fa-heart"></i>
+          <span>وضع المشاهدة</span>
+        </span>
+
+        <button id="toggle-preview-btn" class="edit-only px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-creamDark hover:bg-goldWarm/20 text-espresso transition flex items-center gap-2 cursor-pointer" title="شاهد الألبوم كما يظهر لها تماماً">
+          <i id="preview-icon" class="fa-solid fa-eye text-roseDeep"></i>
+          <span id="preview-text">معاينة كمتفرج</span>
+        </button>
+
+        <label class="edit-only px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-roseSoft/15 hover:bg-roseSoft/25 text-roseDeep transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-images"></i>
+          <span>رفع 20 صورة دفعة واحدة</span>
+          <input type="file" id="bulk-photo-input" accept="image/*" multiple class="hidden" />
+        </label>
+      </div>
+
+      <!-- Music, Security & Logout Controls -->
+      <div class="flex items-center gap-2">
+        <label class="edit-only px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-sageLeaf/15 hover:bg-sageLeaf/25 text-sageLeaf transition flex items-center gap-1.5 cursor-pointer" title="اختر أغنية من جهازك لتعمل في الخلفية">
+          <i class="fa-solid fa-file-audio"></i>
+          <span class="hidden sm:inline">تغيير الموسيقى</span>
+          <input type="file" id="bg-music-upload" accept="audio/*" class="hidden" />
+        </label>
+
+        <button id="open-settings-btn" class="edit-only px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-creamDark hover:bg-goldWarm/20 text-espresso transition flex items-center gap-1.5 cursor-pointer" title="تغيير كلمات المرور وعرض رسائلها">
+          <i class="fa-solid fa-gear text-goldWarm"></i>
+          <span class="hidden sm:inline">الإعدادات</span>
+        </button>
+
+        <button id="logout-btn" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-espresso/10 hover:bg-roseDeep hover:text-white text-espresso transition flex items-center gap-1.5 cursor-pointer" title="تسجيل الخروج وتبديل الحساب">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>خروج</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Editable Scrapbook Header -->
+    <div class="relative inline-block max-w-2xl mx-auto px-6">
+      <span class="font-ruqaa text-roseSoft text-2xl absolute -top-4 -right-2 rotate-12 select-none">♥</span>
+      <span class="font-ruqaa text-goldWarm text-xl absolute -bottom-2 -left-3 -rotate-12 select-none">✦</span>
+
+      <div class="flex items-center justify-center gap-2">
+        <h1 id="album-main-title" contenteditable="false" spellcheck="false" class="font-ruqaa text-4xl sm:text-6xl text-espresso outline-none focus:bg-goldWarm/10 rounded-xl px-3 py-1 transition">
+          معاً إلى الأبد
+        </h1>
+        <i class="fa-solid fa-pen text-xs text-goldWarm/70 edit-only"></i>
+      </div>
+
+      <div class="flex items-center justify-center gap-2 mt-2">
+        <p id="album-dedication" contenteditable="false" spellcheck="false" class="font-amiri text-xl sm:text-2xl text-espressoLight outline-none focus:bg-goldWarm/10 rounded-xl px-3 py-0.5 transition">
+          أجمل 20 ذكرى جمعت قلوبنا — بصوتنا وموسيقانا
+        </p>
+        <i class="fa-solid fa-pen text-xs text-goldWarm/70 edit-only"></i>
+      </div>
+
+      <!-- Progress Pill -->
+      <div class="mt-4 inline-flex items-center gap-3 bg-[#fffdf9] px-4 py-1.5 rounded-full border border-goldWarm/25 shadow-sm text-xs text-espressoLight">
+        <span><i class="fa-solid fa-camera text-roseDeep ml-1"></i> الصور: <strong id="photo-count" class="text-espresso">0</strong> / 20</span>
+        <span class="text-goldWarm">•</span>
+        <span><i class="fa-solid fa-microphone text-sageLeaf ml-1"></i> التسجيلات الصوتية: <strong id="voice-count" class="text-espresso">0</strong> / 20</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main 20 Polaroids Scrapbook Grid -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-32 relative z-10">
+    <!-- Decorative Side Notes -->
+    <div class="hidden xl:block fixed right-6 top-1/3 font-ruqaa text-2xl text-espressoLight/40 rotate-6 pointer-events-none select-none">
+      حكايتنا ♥
+    </div>
+    <div class="hidden xl:block fixed left-6 top-1/2 font-ruqaa text-2xl text-espressoLight/40 -rotate-6 pointer-events-none select-none">
+      أنتِ وأنا ✦
+    </div>
+
+    <!-- Grid of 20 Polaroids -->
+    <div id="polaroid-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 sm:gap-9 pt-4">
+      <!-- 20 Polaroids injected dynamically via JavaScript -->
+    </div>
+
+    <!-- End-of-Album Love Note / Comment Section for Her (And Visible to Both) -->
+    <section id="love-comments-section" class="max-w-2xl mx-auto mt-20 bg-[#fffdf9] border border-goldWarm/35 rounded-3xl p-6 sm:p-8 shadow-xl relative">
+      <div class="washi-tape rose"></div>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 mx-auto mb-2 rounded-full bg-roseSoft/15 text-roseDeep flex items-center justify-center text-xl">
+          <i class="fa-solid fa-envelope-open-text"></i>
+        </div>
+        <h2 class="font-ruqaa text-3xl text-espresso">رسالة من قلبك في نهاية الألبوم</h2>
+        <p class="font-amiri text-lg text-espressoLight mt-1">
+          بعد ما شوفتي ذكرياتنا وسمعتي صوتي.. اكتبيلي كلمة تفضل ذكرى بينا هنا ♥
+        </p>
+      </div>
+
+      <!-- Comment Input Form -->
+      <form id="comment-form" class="space-y-3 mb-6">
+        <textarea id="comment-textarea" rows="3" required placeholder="اكتبي هنا كل اللي في قلبك..." class="w-full rounded-2xl bg-cream/70 border border-goldWarm/30 p-4 font-amiri text-lg text-espresso outline-none focus:border-roseDeep transition resize-none leading-relaxed"></textarea>
+        <div class="flex justify-end">
+          <button type="submit" class="px-6 py-2.5 rounded-full bg-gradient-to-l from-roseDeep to-roseSoft text-white font-bold text-sm shadow-md hover:scale-105 transition flex items-center gap-2 cursor-pointer">
+            <span>إرسال رسالتي</span>
+            <i class="fa-solid fa-paper-plane text-xs"></i>
+          </button>
+        </div>
+      </form>
+
+      <!-- Saved Comments List -->
+      <div id="comments-list-container" class="space-y-3 border-t border-goldWarm/20 pt-5">
+        <h3 class="text-xs font-bold text-espressoLight mb-2 flex items-center gap-1.5">
+          <i class="fa-solid fa-heart text-roseSoft"></i>
+          <span>الرسائل المكتوبة (<span id="comments-count">0</span>)</span>
+        </h3>
+        <div id="comments-list" class="space-y-3">
+          <!-- Comments injected here -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Fullscreen Lightbox / Story Mode Modal (Photo on Top + Handwritten Note Beneath + Audio) -->
+  <div id="lightbox-modal" class="fixed inset-0 z-50 bg-espresso/85 backdrop-blur-md hidden items-center justify-center p-3 sm:p-6 overflow-y-auto">
+    <div class="bg-[#fffdf9] rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-goldWarm/40 flex flex-col relative my-auto max-h-[94vh]">
+      <!-- Close Lightbox -->
+      <button id="close-lightbox" class="absolute top-3 left-3 z-20 w-9 h-9 rounded-full bg-espresso/80 text-white hover:bg-roseDeep flex items-center justify-center transition cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Top Photo Showcase -->
+      <div class="bg-creamDark flex items-center justify-center relative min-h-[240px] sm:min-h-[340px] p-4 shrink-0">
+        <img id="lb-image" src="" alt="ذكرى" class="max-h-[48vh] w-auto object-contain rounded-xl shadow-lg" />
+        
+        <!-- Prev / Next Navigation -->
+        <button id="lb-prev" class="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#fffdf9]/90 text-espresso hover:bg-roseSoft hover:text-white shadow-md flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+        <button id="lb-next" class="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-[#fffdf9]/90 text-espresso hover:bg-roseSoft hover:text-white shadow-md flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+      </div>
+
+      <!-- Beneath Photo: Caption, Handwritten Note & Voice Player -->
+      <div class="p-5 sm:p-6 flex flex-col gap-4 overflow-y-auto bg-[#fffdf9]">
+        <div>
+          <div class="flex items-center justify-between text-xs text-goldWarm font-bold mb-1">
+            <span>ذكرى #<span id="lb-number">1</span> من 20</span>
+            <span id="lb-date" class="font-cairo text-espressoLight"></span>
+          </div>
+
+          <h2 id="lb-caption" class="font-ruqaa text-2xl sm:text-3xl text-espresso mb-3 leading-snug"></h2>
+          
+          <!-- Handwritten Story Box Directly Beneath the Photo -->
+          <div class="bg-cream/85 rounded-2xl p-4 border border-goldWarm/25">
+            <div class="flex items-center justify-between mb-1.5">
+              <label class="text-xs text-espressoLight font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-feather-pointed text-roseDeep"></i>
+                <span>كلامي ليكي عن الصورة دي:</span>
+              </label>
+              <span class="edit-only text-[11px] text-sageLeaf font-bold">يُحفظ تلقائياً أثناء الكتابة</span>
+            </div>
+            <textarea id="lb-story-input" rows="4" placeholder="اكتب هنا الكلام اللي هيظهر تحت الصورة لما تدوس عليها..." class="w-full bg-transparent font-amiri text-xl sm:text-2xl text-espresso outline-none resize-none leading-relaxed"></textarea>
+          </div>
+        </div>
+
+        <!-- Voice Note Player in Lightbox -->
+        <div class="bg-gradient-to-l from-roseSoft/15 to-goldWarm/15 rounded-2xl p-3.5 border border-roseSoft/30">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-espresso flex items-center gap-1.5">
+              <i class="fa-solid fa-headphones text-roseDeep"></i>
+              <span>اسمعي صوتي في اللحظة دي</span>
+            </span>
+            <span id="lb-voice-badge" class="text-[11px] text-espressoLight">لا يوجد تسجيل بعد</span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="lb-play-voice-btn" class="w-10 h-10 rounded-full bg-roseDeep text-white flex items-center justify-center shadow hover:scale-105 transition shrink-0 cursor-pointer">
+              <i id="lb-play-voice-icon" class="fa-solid fa-play"></i>
+            </button>
+            <div class="flex-1">
+              <div class="w-full bg-creamDark h-2 rounded-full overflow-hidden">
+                <div id="lb-voice-progress" class="bg-roseDeep h-full w-0 transition-all duration-150"></div>
+              </div>
+              <div class="flex justify-between text-[10px] text-espressoLight mt-1">
+                <span id="lb-voice-time">00:00</span>
+                <span>تُخفض الموسيقى تلقائياً عند التشغيل</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice Recorder Modal (Admin Only) -->
+  <div id="voice-modal" class="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] border border-goldWarm/40 rounded-3xl max-w-md w-full p-6 shadow-2xl relative text-center">
+      <button id="close-voice-modal" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-creamDark hover:bg-roseSoft/20 text-espresso flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="w-14 h-14 mx-auto mb-3 rounded-full bg-roseSoft/15 text-roseDeep flex items-center justify-center text-2xl">
+        <i class="fa-solid fa-microphone-lines"></i>
+      </div>
+      <h3 class="font-ruqaa text-2xl text-espresso mb-1">تسجيل رسالة صوتية للذكرى #<span id="voice-modal-num">1</span></h3>
+      <p id="rec-status-text" class="text-xs text-espressoLight mb-4">جاهز للتسجيل...</p>
+
+      <div id="rec-timer" class="font-mono text-3xl font-bold text-espresso mb-5">00:00</div>
+
+      <div class="flex items-center justify-center gap-3 mb-5">
+        <button id="start-rec-btn" type="button" class="px-5 py-2.5 rounded-full bg-roseDeep text-white text-sm font-bold shadow hover:scale-105 transition flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-circle text-xs"></i>
+          <span>بدء التسجيل</span>
+        </button>
+        <button id="stop-rec-btn" type="button" disabled class="px-5 py-2.5 rounded-full bg-espresso text-white text-sm font-bold shadow opacity-40 cursor-not-allowed transition flex items-center gap-2">
+          <i class="fa-solid fa-stop text-xs"></i>
+          <span>إيقاف وحفظ</span>
+        </button>
+      </div>
+
+      <div class="border-t border-goldWarm/20 pt-4 flex flex-col gap-2">
+        <label class="w-full py-2.5 px-4 rounded-xl bg-cream hover:bg-creamDark text-espresso text-xs font-bold cursor-pointer transition flex items-center justify-center gap-2 border border-goldWarm/30">
+          <i class="fa-solid fa-upload text-goldWarm"></i>
+          <span>أو اختر ملفاً صوتياً جاهزاً من جهازك</span>
+          <input type="file" id="voice-file-upload" accept="audio/*" class="hidden" />
+        </label>
+
+        <button id="delete-voice-btn" type="button" class="hidden w-full py-2 rounded-xl bg-roseSoft/15 text-roseDeep hover:bg-roseDeep hover:text-white text-xs font-bold transition cursor-pointer">
+          <i class="fa-solid fa-trash-can ml-1"></i> حذف التسجيل الحالي
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Romantic Music Bar -->
+  <div id="floating-music-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-40 w-[94%] max-w-lg bg-[#fffdf9]/95 backdrop-blur-md border border-goldWarm/35 rounded-full px-4 py-2.5 shadow-xl flex items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <button id="music-play-btn" type="button" class="w-10 h-10 rounded-full bg-gradient-to-l from-roseDeep to-roseSoft text-white flex items-center justify-center shadow shrink-0 hover:scale-105 transition cursor-pointer">
+        <i id="music-play-icon" class="fa-solid fa-play"></i>
+      </button>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <p id="music-track-title" class="text-xs sm:text-sm font-bold text-espresso truncate">مقطوعة بيانو رومانسية</p>
+          <div id="music-bars" class="flex items-end gap-0.5 h-3 shrink-0">
+            <span class="w-0.5 h-1.5 bg-roseDeep rounded-full"></span>
+            <span class="w-0.5 h-2.5 bg-roseDeep rounded-full"></span>
+            <span class="w-0.5 h-2 bg-roseDeep rounded-full"></span>
+          </div>
+        </div>
+        <p id="music-status-sub" class="text-[10px] text-espressoLight truncate">موسيقى هادئة في الخلفية</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <i class="fa-solid fa-volume-low text-xs text-espressoLight"></i>
+      <input type="range" id="music-volume" min="0" max="1" step="0.02" value="0.35" class="w-16 sm:w-24 accent-roseDeep cursor-pointer" />
+    </div>
+  </div>
+
+  <!-- Admin Settings & Credentials Modal -->
+  <div id="settings-modal" class="fixed inset-0 z-50 bg-espresso/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-[#fffdf9] border border-goldWarm/40 rounded-3xl max-w-md w-full p-6 shadow-2xl relative">
+      <button id="close-settings-modal" class="absolute top-4 left-4 w-8 h-8 rounded-full bg-creamDark hover:bg-roseSoft/20 text-espresso flex items-center justify-center cursor-pointer">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <h3 class="font-ruqaa text-2xl text-espresso mb-1 text-center">إعدادات الحسابين والألبوم</h3>
+      <p class="text-xs text-espressoLight text-center mb-5">يمكنك تخصيص اسم المستخدم وكلمة المرور لكل حساب</p>
+
+      <form id="credentials-form" class="space-y-3 text-right">
+        <div class="p-3 rounded-2xl bg-cream/70 border border-goldWarm/20">
+          <p class="text-xs font-bold text-espresso mb-2"><i class="fa-solid fa-user-shield text-goldWarm ml-1"></i> بيانات حسابك (التعديل الكامل):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="set-admin-user" required class="px-3 py-2 rounded-xl bg-white border border-goldWarm/30 text-xs font-bold text-espresso" placeholder="اسم المستخدم" />
+            <input type="text" id="set-admin-pass" required class="px-3 py-2 rounded-xl bg-white border border-goldWarm/30 text-xs font-bold text-espresso" placeholder="كلمة المرور" />
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-roseSoft/10 border border-roseSoft/25">
+          <p class="text-xs font-bold text-roseDeep mb-2"><i class="fa-solid fa-heart ml-1"></i> بيانات حسابها (وضع المتفرجة):</p>
+          <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="set-viewer-user" required class="px-3 py-2 rounded-xl bg-white border border-roseSoft/30 text-xs font-bold text-espresso" placeholder="اسم المستخدم" />
+            <input type="text" id="set-viewer-pass" required class="px-3 py-2 rounded-xl bg-white border border-roseSoft/30 text-xs font-bold text-espresso" placeholder="كلمة المرور" />
+          </div>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 rounded-full bg-espresso text-white font-bold text-sm hover:bg-roseDeep transition cursor-pointer">
+          حفظ بيانات الدخول الجديدة
+        </button>
+      </form>
+
+      <div class="mt-4 pt-3 border-t border-goldWarm/20 flex justify-between items-center">
+        <span class="text-xs text-espressoLight">إعادة ضبط الألبوم بالكامل:</span>
+        <button id="reset-album-btn" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-roseSoft/15 text-roseDeep hover:bg-roseDeep hover:text-white transition cursor-pointer">
+          <i class="fa-solid fa-rotate-right ml-1"></i> مسح الصور
+        </button>
+      </div>
+
+      <!-- Cloud Sync (Firebase Config) Section -->
+      <div class="mt-4 pt-3 border-t border-goldWarm/20 text-right">
+        <p class="text-xs font-bold text-espresso mb-1.5 flex items-center justify-between">
+          <span><i class="fa-solid fa-cloud text-sageLeaf ml-1"></i> ربط قاعدة البيانات السحابية (لمزامنة الصور بينكما):</span>
+          <span id="cloud-status-badge" class="text-[10px] px-2 py-0.5 rounded-full bg-creamDark text-espressoLight">محلي فقط</span>
+        </p>
+        <textarea id="firebase-config-input" rows="3" placeholder='الصق هنا كود firebaseConfig بصيغة JSON (مثال: {"apiKey":"...","projectId":"..."})' class="w-full p-2 rounded-xl bg-cream/70 border border-goldWarm/30 text-[11px] font-mono text-left dir-ltr outline-none focus:border-sageLeaf"></textarea>
+        <button type="button" id="save-cloud-config-btn" class="mt-2 w-full py-2 rounded-xl bg-sageLeaf text-white font-bold text-xs hover:opacity-90 transition cursor-pointer">
+          حفظ وتفعيل المزامنة السحابية
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Audio Elements for Voice Playback & Uploaded BG Music -->
+  <audio id="voice-audio-player" class="hidden"></audio>
+  <audio id="custom-bg-audio" loop class="hidden"></audio>
+
+  <script type="module">
+    /**
+     * Romantic 20-Photo Interactive Scrapbook Application with 2-User Role System & Cloud Sync
+     */
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const TOTAL_MEMORIES = 20;
+
+    // Default Romantic Arabic Prompts for the 20 Polaroids
+    const DEFAULT_MEMORIES = [
+      { caption: "أول لقاء جمعنا", date: "البداية الجميلة", story: "في ذلك اليوم تغير كل شيء، وبدأت أجمل حكاية في حياتي." },
+      { caption: "ضحكتك التي أحبها", date: "لحظة لا تُنسى", story: "ضحكتك هي الموسيقى المفضلة لقلبي في كل وقت." },
+      { caption: "قهوتنا معاً", date: "صباح دافئ", story: "فنجان قهوة ووجودك بجانبي يكفيان ليكون يومي مثالياً." },
+      { caption: "خطواتنا على الشاطئ", date: "غروب الشمس", story: "نسير معاً وكأن العالم كله ملك لنا وحدنا." },
+      { caption: "نظرة تختصر الكلام", date: "بيننا سر", story: "في عينيك أجد وطني وأماني الدائم." },
+      { caption: "مغامرة جديدة", date: "رحلتنا معاً", story: "كل مكان أزوره معك يتحول إلى جنة صغيرة." },
+      { caption: "تحت المطر", date: "شتاء دافئ", story: "لم نشعر بالبرد أبداً لأن دفء قلوبنا كان يحيط بنا." },
+      { caption: "أمسية تحت النجوم", date: "ليلة ساحرة", story: "تمنيت لو يتوقف الزمن عند هذه اللحظة إلى الأبد." },
+      { caption: "يداً بيد دائماً", date: "وعد العمر", story: "مهما طالت الطرق، ستبقى يدي متمسكة بيدك." },
+      { caption: "نزهة في الطبيعة", date: "ربيع قلوبنا", story: "الزهور من حولنا، لكنك كنت أجمل ما في المكان." },
+      { caption: "احتفالنا الصغير", date: "ذكرى سعيدة", story: "كل يوم بوجودك هو عيد يستحق الاحتفال." },
+      { caption: "همسات المساء", date: "حديث القلب", story: "أحاديثنا الطويلة التي لا نمل منها أبداً." },
+      { caption: "لقطة عفوية", date: "بدون تخطيط", story: "أجمل الصور هي تلك التي التُقطت ونحن نضحك من القلب." },
+      { caption: "دفء الشتاء", date: "أجواء دافئة", story: "معك يصبح لكل فصل سحره الخاص." },
+      { caption: "منظر من الأعلى", date: "أفق واسع", story: "ننظر للمستقبل معاً بكل حب وأمل." },
+      { caption: "لحظة مرح وطفولة", date: "سعادة صافية", story: "معك أعود طفلاً يفرح بأبسط التفاصيل." },
+      { caption: "عناق يداوي كل تعب", date: "أمان", story: "في حضنك يختفي كل قلق الدنيا." },
+      { caption: "على الجسر", date: "عبور نحو الغد", story: "نعبر كل الأيام معاً بقلب واحد." },
+      { caption: "بين الكتب والذكريات", date: "صفحة جديدة", story: "أنت أجمل فصل كُتب في كتاب حياتي." },
+      { caption: "معاً إلى الأبد", date: "وعد لا ينتهي", story: "عشرون صورة ليست سوى البداية لحكاية عمر كامل." }
+    ];
+
+    const ROTATIONS = [-2.2, 1.8, -1.5, 2.4, 1.6, -2.0, 2.1, -1.7, -1.9, 2.2, -1.4, 1.9, 2.0, -2.3, 1.5, -1.8, -1.6, 2.1, -2.0, 1.7];
+    const TAPE_STYLES = ['', 'rose', 'sage', '', 'sage', '', 'rose', '', 'rose', '', 'sage', '', '', 'rose', 'sage', '', 'rose', '', 'sage', ''];
+
+    // Application State
+    let currentUserRole = null; // 'admin' | 'viewer'
+    let credentials = {
+      adminUser: 'me',
+      adminPass: '1234',
+      viewerUser: 'her',
+      viewerPass: 'love'
+    };
+    let memories = [];
+    let comments = [];
+    let albumMeta = {
+      title: "معاً إلى الأبد",
+      dedication: "أجمل 20 ذكرى جمعت قلوبنا — بصوتنا وموسيقانا"
+    };
+    let activeVoiceSlot = null;
+    let activeLightboxIndex = 0;
+    let mediaRecorder = null;
+    let recordedChunks = [];
+    let recInterval = null;
+    let recSeconds = 0;
+
+    // Audio / Music State
+    let isMusicPlaying = false;
+    let useCustomAudio = false;
+    let audioCtx = null;
+    let synthInterval = null;
+    let masterGain = null;
+    let targetVolume = 0.35;
+
+    // DOM Elements
+    const gridEl = document.getElementById('polaroid-grid');
+    const voiceAudioEl = document.getElementById('voice-audio-player');
+    const customBgAudioEl = document.getElementById('custom-bg-audio');
+
+    /* ==========================================================================
+       1. Hybrid Storage Engine (IndexedDB + Firestore Cloud Sync)
+       ========================================================================== */
+    const DB_NAME = 'RomanticScrapbookDB_v2';
+    const STORE_NAME = 'scrapbook_store';
+    let idb = null;
+    let firestoreDb = null;
+    let firebaseUser = null;
+    const appId = 'our-memories-24987';
+
+    const EMBEDDED_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyCnW6vGWnUaL8J5BbCYm0gdotabvtJCQkU",
+      authDomain: "our-memories-24987.firebaseapp.com",
+      projectId: "our-memories-24987",
+      storageBucket: "our-memories-24987.firebasestorage.app",
+      messagingSenderId: "574769295674",
+      appId: "1:574769295674:web:e154023e4ed5627fad2003",
+      measurementId: "G-SPL5HSQE5G"
+    };
+
+    function initIDB() {
+      return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+        request.onupgradeneeded = (e) => {
+          const database = e.target.result;
+          if (!database.objectStoreNames.contains(STORE_NAME)) {
+            database.createObjectStore(STORE_NAME);
+          }
+        };
+        request.onsuccess = (e) => {
+          idb = e.target.result;
+          resolve(idb);
+        };
+        request.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function saveLocal(key, value) {
+      if (!idb) return Promise.resolve();
+      return new Promise((resolve) => {
+        const tx = idb.transaction(STORE_NAME, 'readwrite');
+        tx.objectStore(STORE_NAME).put(value, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      });
+    }
+
+    function loadLocal(key) {
+      if (!idb) return Promise.resolve(null);
+      return new Promise((resolve) => {
+        const tx = idb.transaction(STORE_NAME, 'readonly');
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    async function initCloudSync() {
+      const badge = document.getElementById('cloud-status-badge');
+      try {
+        let firebaseConfig = EMBEDDED_FIREBASE_CONFIG;
+        const customConfigStr = localStorage.getItem('custom_firebase_config');
+        if (customConfigStr) {
+          firebaseConfig = JSON.parse(customConfigStr);
+          const cfgInput = document.getElementById('firebase-config-input');
+          if (cfgInput) cfgInput.value = customConfigStr;
+        }
+
+        if (!firebaseConfig || !firebaseConfig.apiKey) return;
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        firestoreDb = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          firebaseUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          firebaseUser = cred.user;
+        }
+
+        if (!firebaseUser) return;
+        if (badge) {
+          badge.textContent = 'متصل بالسحابة ✓';
+          badge.className = 'text-[10px] px-2 py-0.5 rounded-full bg-sageLeaf/20 text-sageLeaf font-bold';
+        }
+
+        const sharedDocRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_meta', 'main');
+        onSnapshot(sharedDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data();
+            if (data.albumMeta) {
+              albumMeta = data.albumMeta;
+              document.getElementById('album-main-title').textContent = albumMeta.title;
+              document.getElementById('album-dedication').textContent = albumMeta.dedication;
+              document.getElementById('intro-title').textContent = albumMeta.title;
+            }
+            if (data.credentials) {
+              credentials = { ...credentials, ...data.credentials };
+            }
+            if (Array.isArray(data.comments)) {
+              comments = data.comments;
+              renderComments();
+            }
+          }
+        }, (err) => console.warn('Sync listener:', err));
+
+        // Load custom background music from cloud if available
+        const musicDocRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_meta', 'music');
+        const musicSnap = await getDoc(musicDocRef);
+        if (musicSnap.exists() && musicSnap.data().dataUrl) {
+          const mData = musicSnap.data();
+          useCustomAudio = true;
+          customBgAudioEl.src = mData.dataUrl;
+          document.getElementById('music-track-title').textContent = mData.name.replace(/\.[^/.]+$/, "");
+          document.getElementById('music-status-sub').textContent = 'أغنيتكم المختارة';
+        }
+
+        for (let i = 0; i < TOTAL_MEMORIES; i++) {
+          const slotRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_slots', `slot_${i}`);
+          const slotSnap = await getDoc(slotRef);
+          if (slotSnap.exists()) {
+            memories[i] = { ...memories[i], ...slotSnap.data() };
+          }
+        }
+        renderPolaroids();
+      } catch (err) {
+        console.warn('Running in offline/local persistence mode:', err);
+      }
+    }
+
+    async function persistMetaAndComments() {
+      await saveLocal('albumMeta', albumMeta);
+      await saveLocal('credentials', credentials);
+      await saveLocal('comments', comments);
+      if (firestoreDb && firebaseUser) {
+        try {
+          const sharedDocRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_meta', 'main');
+          await setDoc(sharedDocRef, { albumMeta, credentials, comments }, { merge: true });
+        } catch (e) { console.warn('Cloud meta save skipped:', e); }
+      }
+    }
+
+    async function persistMemorySlot(idx) {
+      await saveLocal('memories', memories);
+      if (firestoreDb && firebaseUser) {
+        try {
+          const slotRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_slots', `slot_${idx}`);
+          await setDoc(slotRef, memories[idx], { merge: true });
+        } catch (e) { console.warn('Cloud slot save skipped:', e); }
+      }
+    }
+
+    /* ==========================================================================
+       2. 2-User Role Management (Admin vs Viewer)
+       ========================================================================== */
+    function applyUserRole(role) {
+      currentUserRole = role;
+      const isAdmin = role === 'admin';
+
+      document.body.classList.toggle('admin-mode', isAdmin);
+      document.body.classList.toggle('viewer-mode', !isAdmin);
+      document.body.classList.remove('preview-mode');
+
+      const mainTitleEl = document.getElementById('album-main-title');
+      const dedicationEl = document.getElementById('album-dedication');
+      mainTitleEl.contentEditable = isAdmin ? 'true' : 'false';
+      dedicationEl.contentEditable = isAdmin ? 'true' : 'false';
+
+      const storyInput = document.getElementById('lb-story-input');
+      storyInput.readOnly = !isAdmin;
+
+      const roleBadge = document.getElementById('current-role-badge');
+      if (isAdmin) {
+        roleBadge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-goldWarm/20 text-espresso flex items-center gap-1.5';
+        roleBadge.innerHTML = '<i class="fa-solid fa-pen-nib text-goldWarm"></i><span>حسابك (تعديل كامل)</span>';
+      } else {
+        roleBadge.className = 'px-3 py-1.5 rounded-xl text-xs font-bold bg-roseSoft/15 text-roseDeep flex items-center gap-1.5';
+        roleBadge.innerHTML = '<i class="fa-solid fa-heart"></i><span>أهلاً بيكي في ذكرياتنا ♥</span>';
+      }
+
+      renderPolaroids();
+      renderComments();
+    }
+
+    const tabViewerBtn = document.getElementById('tab-viewer-btn');
+    const tabAdminBtn = document.getElementById('tab-admin-btn');
+    const loginUserInput = document.getElementById('login-username');
+    const loginPassInput = document.getElementById('login-password');
+    const loginSubmitText = document.getElementById('login-submit-text');
+
+    function selectLoginTab(mode) {
+      document.getElementById('login-error-msg').classList.add('hidden');
+      if (mode === 'viewer') {
+        tabViewerBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-roseDeep text-white shadow cursor-pointer';
+        tabAdminBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-espresso hover:bg-creamDark/60 cursor-pointer';
+        loginUserInput.value = credentials.viewerUser;
+        loginPassInput.value = credentials.viewerPass;
+        loginSubmitText.textContent = 'دخول لمشاهدة ذكرياتنا';
+      } else {
+        tabAdminBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 bg-espresso text-white shadow cursor-pointer';
+        tabViewerBtn.className = 'py-2.5 px-3 rounded-xl text-sm font-bold transition flex items-center justify-center gap-2 text-espresso hover:bg-creamDark/60 cursor-pointer';
+        loginUserInput.value = credentials.adminUser;
+        loginPassInput.value = '';
+        loginPassInput.focus();
+        loginSubmitText.textContent = 'دخول كمحرر للألبوم';
+      }
+    }
+
+    tabViewerBtn.addEventListener('click', () => selectLoginTab('viewer'));
+    tabAdminBtn.addEventListener('click', () => selectLoginTab('admin'));
+    document.getElementById('quick-fill-viewer').addEventListener('click', () => {
+      selectLoginTab('viewer');
+      loginPassInput.value = credentials.viewerPass;
+    });
+    document.getElementById('quick-fill-admin').addEventListener('click', () => {
+      selectLoginTab('admin');
+      loginPassInput.value = credentials.adminPass;
+    });
+
+    document.getElementById('login-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const u = loginUserInput.value.trim();
+      const p = loginPassInput.value.trim();
+      const errEl = document.getElementById('login-error-msg');
+
+      if (u === credentials.adminUser && p === credentials.adminPass) {
+        errEl.classList.add('hidden');
+        applyUserRole('admin');
+        hideLoginScreen();
+        showToast('أهلاً بك! يمكنك الآن تعديل الصور والصوت والكلام بحرية');
+      } else if (u === credentials.viewerUser && p === credentials.viewerPass) {
+        errEl.classList.add('hidden');
+        applyUserRole('viewer');
+        hideLoginScreen();
+        showToast('نورتي ألبوم ذكرياتنا ♥ اضغطي على أي صورة');
+      } else {
+        errEl.classList.remove('hidden');
+      }
+    });
+
+    function hideLoginScreen() {
+      const welcome = document.getElementById('welcome-screen');
+      welcome.classList.add('opacity-0', 'pointer-events-none');
+      toggleBackgroundMusic(true);
+    }
+
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      voiceAudioEl.pause();
+      const welcome = document.getElementById('welcome-screen');
+      welcome.classList.remove('opacity-0', 'pointer-events-none');
+      selectLoginTab('viewer');
+    });
+
+    /* ==========================================================================
+       3. Romantic Web Audio API Ambient Piano / Music Box Generator
+       ========================================================================== */
+    function startAmbientPiano() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContextClass();
+        masterGain = audioCtx.createGain();
+        masterGain.gain.setValueAtTime(targetVolume, audioCtx.currentTime);
+        masterGain.connect(audioCtx.destination);
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+
+      if (synthInterval) clearInterval(synthInterval);
+
+      const chords = [
+        [349.23, 440.00, 523.25, 659.25],
+        [293.66, 349.23, 440.00, 523.25],
+        [233.08, 349.23, 440.00, 587.33],
+        [261.63, 392.00, 493.88, 587.33]
+      ];
+      let step = 0;
+
+      const playNote = (freq, duration = 2.4) => {
+        if (!audioCtx || !isMusicPlaying || useCustomAudio) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const noteGain = audioCtx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        noteGain.gain.setValueAtTime(0.0001, now);
+        noteGain.gain.exponentialRampToValueAtTime(0.18, now + 0.08);
+        noteGain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(noteGain);
+        noteGain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.05);
+      };
+
+      playNote(chords[0][0]);
+
+      synthInterval = setInterval(() => {
+        if (!isMusicPlaying || useCustomAudio) return;
+        const chordIdx = Math.floor(step / 4) % chords.length;
+        const noteIdx = step % 4;
+        const freq = chords[chordIdx][noteIdx];
+        playNote(freq, 2.8);
+        step++;
+      }, 950);
+    }
+
+    function setBackgroundMusicVolume(vol, smooth = true) {
+      if (masterGain && audioCtx) {
+        if (smooth) {
+          masterGain.gain.setTargetAtTime(vol, audioCtx.currentTime, 0.25);
+        } else {
+          masterGain.gain.setValueAtTime(vol, audioCtx.currentTime);
+        }
+      }
+      customBgAudioEl.volume = Math.max(0, Math.min(1, vol));
+    }
+
+    function toggleBackgroundMusic(forcePlay = null) {
+      const wantPlay = forcePlay !== null ? forcePlay : !isMusicPlaying;
+      const playIcon = document.getElementById('music-play-icon');
+      const bars = document.querySelectorAll('#music-bars span');
+
+      if (wantPlay) {
+        isMusicPlaying = true;
+        playIcon.className = 'fa-solid fa-pause';
+        bars.forEach((b, i) => {
+          b.classList.add('playing-bar');
+          b.style.animationDelay = `${i * 0.2}s`;
+        });
+
+        if (useCustomAudio) {
+          customBgAudioEl.volume = targetVolume;
+          customBgAudioEl.play().catch(() => {});
+        } else {
+          startAmbientPiano();
+          setBackgroundMusicVolume(targetVolume);
+        }
+      } else {
+        isMusicPlaying = false;
+        playIcon.className = 'fa-solid fa-play';
+        bars.forEach(b => b.classList.remove('playing-bar'));
+        customBgAudioEl.pause();
+      }
+    }
+
+    /* ==========================================================================
+       4. Image Compression Helper (Optimized for Cloud + Local Storage)
+       ========================================================================== */
+    function compressImageFile(file, maxDim = 850, quality = 0.72) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDim || height > maxDim) {
+              if (width > height) {
+                height = Math.round((height * maxDim) / width);
+                width = maxDim;
+              } else {
+                width = Math.round((width * maxDim) / height);
+                height = maxDim;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    /* ==========================================================================
+       5. Render the 20 Interactive Polaroids (Adapts to Admin vs Viewer Role)
+       ========================================================================== */
+    function renderPolaroids() {
+      gridEl.innerHTML = '';
+      let uploadedPhotos = 0;
+      let recordedVoices = 0;
+      const isAdmin = currentUserRole === 'admin' && !document.body.classList.contains('preview-mode');
+
+      memories.forEach((mem, idx) => {
+        if (mem.image) uploadedPhotos++;
+        if (mem.voiceDataUrl) recordedVoices++;
+
+        const card = document.createElement('article');
+        card.className = 'polaroid-card rounded-sm flex flex-col justify-between select-none';
+        card.style.transform = `rotate(${ROTATIONS[idx]}deg)`;
+
+        const tapeClass = TAPE_STYLES[idx];
+        const hasVoice = Boolean(mem.voiceDataUrl);
+
+        card.innerHTML = `
+          <!-- Decorative Washi Tape -->
+          <div class="washi-tape ${tapeClass}"></div>
+
+          <!-- Memory Number & Quick Actions -->
+          <div class="flex items-center justify-between text-[11px] text-espressoLight/80 mb-1.5 px-0.5">
+            <span class="font-bold text-goldWarm">#${idx + 1}</span>
+            <div class="flex items-center gap-1.5">
+              ${hasVoice ? `
+                <button data-action="play-voice" data-idx="${idx}" class="px-2 py-0.5 rounded-full bg-roseSoft/20 hover:bg-roseDeep text-roseDeep hover:text-white transition flex items-center gap-1 font-semibold cursor-pointer" title="استمع للرسالة الصوتية">
+                  <i class="fa-solid fa-volume-high text-[10px]"></i>
+                  <span>صوتنا</span>
+                </button>
+              ` : ''}
+              <button data-action="record-voice" data-idx="${idx}" class="edit-only w-6 h-6 rounded-full bg-creamDark hover:bg-roseSoft/25 text-espresso hover:text-roseDeep flex items-center justify-center transition cursor-pointer" title="تسجيل أو رفع صوت لهذه الصورة">
+                <i class="fa-solid fa-microphone text-[11px]"></i>
+              </button>
+              <button data-action="open-lightbox" data-idx="${idx}" class="w-6 h-6 rounded-full bg-creamDark hover:bg-goldWarm/25 text-espresso flex items-center justify-center transition cursor-pointer" title="فتح الصورة وقراءة الكلام">
+                <i class="fa-solid fa-expand text-[10px]"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Photo Frame Area -->
+          <div class="relative aspect-square w-full bg-cream overflow-hidden border border-espresso/10 group">
+            ${mem.image ? `
+              <img src="${mem.image}" alt="${mem.caption}" data-action="open-lightbox" data-idx="${idx}" class="w-full h-full object-cover cursor-pointer transition duration-500 group-hover:scale-105" />
+            ` : (isAdmin ? `
+              <label class="w-full h-full flex flex-col items-center justify-center p-4 text-center cursor-pointer hover:bg-creamDark/60 transition">
+                <div class="w-12 h-12 rounded-full bg-roseSoft/15 text-roseDeep/80 flex items-center justify-center mb-2 group-hover:scale-110 transition">
+                  <i class="fa-regular fa-image text-xl"></i>
+                </div>
+                <span class="font-amiri text-base text-espresso font-bold">أضف الصورة #${idx + 1}</span>
+                <span class="text-[11px] text-espressoLight mt-0.5">اضغط لاختيار صورة</span>
+                <input type="file" accept="image/*" data-upload-idx="${idx}" class="hidden single-photo-input" />
+              </label>
+            ` : `
+              <div data-action="open-lightbox" data-idx="${idx}" class="w-full h-full flex flex-col items-center justify-center p-4 text-center cursor-pointer bg-cream/70">
+                <i class="fa-solid fa-heart text-roseSoft/40 text-2xl mb-2"></i>
+                <span class="font-amiri text-base text-espressoLight">ذكرى #${idx + 1}</span>
+                <span class="text-[11px] text-espressoLight/70 mt-0.5">اضغطي لقراءة الكلام</span>
+              </div>
+            `)}
+
+            <!-- Replace Photo Overlay Button (Admin Only when image exists) -->
+            ${mem.image ? `
+              <label class="edit-only absolute bottom-2 left-2 px-2.5 py-1 rounded-full bg-espresso/75 hover:bg-espresso text-white text-[11px] backdrop-blur-sm opacity-0 group-hover:opacity-100 transition cursor-pointer flex items-center gap-1">
+                <i class="fa-solid fa-camera"></i>
+                <span>تغيير</span>
+                <input type="file" accept="image/*" data-upload-idx="${idx}" class="hidden single-photo-input" />
+              </label>
+            ` : ''}
+          </div>
+
+          <!-- Handwritten Polaroid Caption & Date -->
+          <div class="pt-3 px-1 text-center">
+            <div contenteditable="${isAdmin ? 'true' : 'false'}" spellcheck="false" data-edit-caption="${idx}" class="font-ruqaa text-lg sm:text-xl text-espresso outline-none ${isAdmin ? 'focus:bg-goldWarm/10' : ''} rounded px-1 leading-snug">
+              ${mem.caption}
+            </div>
+            <div contenteditable="${isAdmin ? 'true' : 'false'}" spellcheck="false" data-edit-date="${idx}" class="font-amiri text-xs text-espressoLight/90 outline-none ${isAdmin ? 'focus:bg-goldWarm/10' : ''} rounded px-1 mt-0.5">
+              ${mem.date}
+            </div>
+          </div>
+
+          ${idx % 4 === 0 ? `<span class="absolute bottom-1.5 right-2 text-roseSoft/50 text-xs pointer-events-none">♥</span>` : ''}
+          ${idx % 5 === 2 ? `<span class="absolute bottom-1.5 left-2 text-sageLeaf/50 text-xs pointer-events-none">❀</span>` : ''}
+        `;
+
+        gridEl.appendChild(card);
+      });
+
+      document.getElementById('photo-count').textContent = uploadedPhotos;
+      document.getElementById('voice-count').textContent = recordedVoices;
+    }
+
+    /* ==========================================================================
+       6. Render & Submit End-of-Album Love Comments
+       ========================================================================== */
+    function renderComments() {
+      const listEl = document.getElementById('comments-list');
+      const countEl = document.getElementById('comments-count');
+      countEl.textContent = comments.length;
+      listEl.innerHTML = '';
+
+      if (comments.length === 0) {
+        listEl.innerHTML = `<p class="text-center text-xs text-espressoLight/70 py-3">لم تُكتب أي رسالة بعد... كوني أول من يترك أثراً جميلاً هنا ♥</p>`;
+        return;
+      }
+
+      const isAdmin = currentUserRole === 'admin';
+      comments.slice().reverse().forEach((c) => {
+        const item = document.createElement('div');
+        item.className = 'bg-cream/80 border border-goldWarm/25 rounded-2xl p-4 relative';
+        item.innerHTML = `
+          <div class="flex items-center justify-between text-[11px] text-espressoLight mb-1.5">
+            <span class="font-bold text-roseDeep flex items-center gap-1">
+              <i class="fa-solid fa-heart text-[10px]"></i>
+              <span>${c.author}</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <span>${c.date}</span>
+              ${isAdmin ? `
+                <button data-delete-comment="${c.id}" class="text-espressoLight hover:text-roseDeep transition cursor-pointer" title="حذف الرسالة">
+                  <i class="fa-solid fa-trash-can"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+          <p class="font-amiri text-lg text-espresso leading-relaxed whitespace-pre-line">${c.text}</p>
+        `;
+        listEl.appendChild(item);
+      });
+    }
+
+    document.getElementById('comment-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const textarea = document.getElementById('comment-textarea');
+      const text = textarea.value.trim();
+      if (!text) return;
+
+      const nowStr = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric', month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      comments.push({
+        id: Date.now().toString(),
+        author: currentUserRole === 'admin' ? 'مني إليكِ' : 'رسالتها ♥',
+        text,
+        date: nowStr
+      });
+
+      textarea.value = '';
+      renderComments();
+      await persistMetaAndComments();
+      showToast('تم إرسال رسالتك وحفظها في الألبوم ♥');
+    });
+
+    document.getElementById('comments-list').addEventListener('click', async (e) => {
+      const delBtn = e.target.closest('[data-delete-comment]');
+      if (!delBtn || currentUserRole !== 'admin') return;
+      const id = delBtn.dataset.deleteComment;
+      comments = comments.filter(c => c.id !== id);
+      renderComments();
+      await persistMetaAndComments();
+      showToast('تم حذف الرسالة');
+    });
+
+    /* ==========================================================================
+       7. Voice Note Playback with Smooth Background Music Ducking
+       ========================================================================== */
+    function playMemoryVoice(idx) {
+      const mem = memories[idx];
+      if (!mem || !mem.voiceDataUrl) {
+        showToast('لا يوجد تسجيل صوتي لهذه الصورة بعد');
+        return;
+      }
+
+      voiceAudioEl.pause();
+      voiceAudioEl.src = mem.voiceDataUrl;
+
+      if (isMusicPlaying) {
+        setBackgroundMusicVolume(targetVolume * 0.2, true);
+      }
+
+      voiceAudioEl.play().then(() => {
+        showToast(`جاري تشغيل رسالة: ${mem.caption}`);
+        document.getElementById('lb-play-voice-icon').className = 'fa-solid fa-pause';
+      }).catch(() => {
+        showToast('تعذر تشغيل الصوت');
+      });
+    }
+
+    voiceAudioEl.addEventListener('timeupdate', () => {
+      if (!voiceAudioEl.duration) return;
+      const pct = (voiceAudioEl.currentTime / voiceAudioEl.duration) * 100;
+      document.getElementById('lb-voice-progress').style.width = `${pct}%`;
+      const secs = Math.floor(voiceAudioEl.currentTime);
+      const mins = String(Math.floor(secs / 60)).padStart(2, '0');
+      const rem = String(secs % 60).padStart(2, '0');
+      document.getElementById('lb-voice-time').textContent = `${mins}:${rem}`;
+    });
+
+    voiceAudioEl.addEventListener('ended', () => {
+      if (isMusicPlaying) {
+        setBackgroundMusicVolume(targetVolume, true);
+      }
+      document.getElementById('lb-play-voice-icon').className = 'fa-solid fa-play';
+      document.getElementById('lb-voice-progress').style.width = '0%';
+    });
+
+    /* ==========================================================================
+       8. Browser Microphone Voice Recorder & Audio Upload (Admin Only)
+       ========================================================================== */
+    const voiceModal = document.getElementById('voice-modal');
+    const startRecBtn = document.getElementById('start-rec-btn');
+    const stopRecBtn = document.getElementById('stop-rec-btn');
+    const recTimerEl = document.getElementById('rec-timer');
+    const recStatusEl = document.getElementById('rec-status-text');
+    const deleteVoiceBtn = document.getElementById('delete-voice-btn');
+
+    function openVoiceModal(idx) {
+      if (currentUserRole !== 'admin' || !voiceModal) return;
+      activeVoiceSlot = idx;
+      const modalNumEl = document.getElementById('voice-modal-num');
+      if (modalNumEl) modalNumEl.textContent = idx + 1;
+      if (recTimerEl) recTimerEl.textContent = '00:00';
+      if (recStatusEl) recStatusEl.textContent = 'جاهز للتسجيل...';
+      if (deleteVoiceBtn) deleteVoiceBtn.classList.toggle('hidden', !memories[idx].voiceDataUrl);
+      voiceModal.classList.remove('hidden');
+      voiceModal.classList.add('flex');
+    }
+
+    function closeVoiceModal() {
+      if (mediaRecorder && mediaRecorder.state === 'recording') {
+        mediaRecorder.stop();
+      }
+      clearInterval(recInterval);
+      if (voiceModal) {
+        voiceModal.classList.add('hidden');
+        voiceModal.classList.remove('flex');
+      }
+    }
+
+    if (startRecBtn) {
+      startRecBtn.addEventListener('click', async () => {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          recordedChunks = [];
+          mediaRecorder = new MediaRecorder(stream);
+
+          const wasPlaying = isMusicPlaying;
+          if (wasPlaying) setBackgroundMusicVolume(0.02, true);
+
+          mediaRecorder.ondataavailable = (e) => {
+            if (e.data.size > 0) recordedChunks.push(e.data);
+          };
+
+          mediaRecorder.onstop = async () => {
+            stream.getTracks().forEach(t => t.stop());
+            if (wasPlaying) setBackgroundMusicVolume(targetVolume, true);
+
+            if (recordedChunks.length > 0 && activeVoiceSlot !== null) {
+              const blob = new Blob(recordedChunks, { type: 'audio/webm' });
+              const reader = new FileReader();
+              reader.onloadend = async () => {
+                memories[activeVoiceSlot].voiceDataUrl = reader.result;
+                await persistMemorySlot(activeVoiceSlot);
+                renderPolaroids();
+                showToast('تم حفظ تسجيلك الصوتي بنجاح ♥');
+                closeVoiceModal();
+              };
+              reader.readAsDataURL(blob);
+            }
+          };
+
+          mediaRecorder.start();
+          recSeconds = 0;
+          if (recStatusEl) recStatusEl.textContent = 'جاري التسجيل الآن... تحدث من قلبك';
+          startRecBtn.disabled = true;
+          startRecBtn.classList.add('opacity-40', 'cursor-not-allowed');
+          if (stopRecBtn) {
+            stopRecBtn.disabled = false;
+            stopRecBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+            stopRecBtn.classList.add('cursor-pointer');
+          }
+
+          recInterval = setInterval(() => {
+            recSeconds++;
+            const m = String(Math.floor(recSeconds / 60)).padStart(2, '0');
+            const s = String(recSeconds % 60).padStart(2, '0');
+            if (recTimerEl) recTimerEl.textContent = `${m}:${s}`;
+          }, 1000);
+        } catch (err) {
+          if (recStatusEl) recStatusEl.textContent = 'تعذر الوصول للميكروفون. يمكنك رفع ملف صوتي من الأسفل.';
+          showToast('يرجى السماح باستخدام الميكروفون أو رفع ملف صوتي');
+        }
+      });
+    }
+
+    if (stopRecBtn) {
+      stopRecBtn.addEventListener('click', () => {
+        if (mediaRecorder && mediaRecorder.state === 'recording') {
+          mediaRecorder.stop();
+        }
+        clearInterval(recInterval);
+        if (startRecBtn) {
+          startRecBtn.disabled = false;
+          startRecBtn.classList.remove('opacity-40', 'cursor-not-allowed');
+        }
+        stopRecBtn.disabled = true;
+        stopRecBtn.classList.add('opacity-40', 'cursor-not-allowed');
+      });
+    }
+
+    const voiceFileUploadEl = document.getElementById('voice-file-upload');
+    if (voiceFileUploadEl) {
+      voiceFileUploadEl.addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (!file || activeVoiceSlot === null) return;
+        const reader = new FileReader();
+        reader.onload = async () => {
+          memories[activeVoiceSlot].voiceDataUrl = reader.result;
+          await persistMemorySlot(activeVoiceSlot);
+          renderPolaroids();
+          showToast('تم إرفاق الملف الصوتي بنجاح ♥');
+          closeVoiceModal();
+        };
+        reader.readAsDataURL(file);
+        e.target.value = '';
+      });
+    }
+
+    if (deleteVoiceBtn) {
+      deleteVoiceBtn.addEventListener('click', async () => {
+        if (activeVoiceSlot === null) return;
+        memories[activeVoiceSlot].voiceDataUrl = null;
+        await persistMemorySlot(activeVoiceSlot);
+        renderPolaroids();
+        showToast('تم حذف التسجيل الصوتي');
+        closeVoiceModal();
+      });
+    }
+
+    const closeVoiceModalBtn = document.getElementById('close-voice-modal');
+    if (closeVoiceModalBtn) {
+      closeVoiceModalBtn.addEventListener('click', closeVoiceModal);
+    }
+
+    /* ==========================================================================
+       9. Lightbox / Story Mode (Photo on Top + Handwritten Note Beneath + Audio)
+       ========================================================================== */
+    const lightboxModal = document.getElementById('lightbox-modal');
+
+    function openLightbox(idx) {
+      activeLightboxIndex = idx;
+      const mem = memories[idx];
+
+      document.getElementById('lb-number').textContent = idx + 1;
+      document.getElementById('lb-date').textContent = mem.date;
+      document.getElementById('lb-caption').textContent = mem.caption;
+      document.getElementById('lb-story-input').value = mem.story || '';
+
+      const lbImg = document.getElementById('lb-image');
+      if (mem.image) {
+        lbImg.src = mem.image;
+      } else {
+        lbImg.src = `https://placehold.co/600x600/efe4d0/6b5347?text=%D8%B0%D9%83%D8%B1%D9%89+%23${idx + 1}`;
+      }
+
+      const badge = document.getElementById('lb-voice-badge');
+      badge.textContent = mem.voiceDataUrl ? 'تسجيل صوتي جاهز للاستماع' : 'لا يوجد تسجيل صوتي';
+      document.getElementById('lb-voice-progress').style.width = '0%';
+      document.getElementById('lb-voice-time').textContent = '00:00';
+      document.getElementById('lb-play-voice-icon').className = 'fa-solid fa-play';
+
+      lightboxModal.classList.remove('hidden');
+      lightboxModal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      voiceAudioEl.pause();
+      if (isMusicPlaying) setBackgroundMusicVolume(targetVolume, true);
+      lightboxModal.classList.add('hidden');
+      lightboxModal.classList.remove('flex');
+    }
+
+    document.getElementById('close-lightbox').addEventListener('click', closeLightbox);
+    document.getElementById('lb-prev').addEventListener('click', () => {
+      openLightbox((activeLightboxIndex - 1 + TOTAL_MEMORIES) % TOTAL_MEMORIES);
+    });
+    document.getElementById('lb-next').addEventListener('click', () => {
+      openLightbox((activeLightboxIndex + 1) % TOTAL_MEMORIES);
+    });
+
+    document.getElementById('lb-play-voice-btn').addEventListener('click', () => {
+      if (!voiceAudioEl.paused) {
+        voiceAudioEl.pause();
+        document.getElementById('lb-play-voice-icon').className = 'fa-solid fa-play';
+        if (isMusicPlaying) setBackgroundMusicVolume(targetVolume, true);
+      } else {
+        playMemoryVoice(activeLightboxIndex);
+      }
+    });
+
+    let storySaveTimeout = null;
+    document.getElementById('lb-story-input').addEventListener('input', (e) => {
+      if (currentUserRole !== 'admin') return;
+      memories[activeLightboxIndex].story = e.target.value;
+      clearTimeout(storySaveTimeout);
+      storySaveTimeout = setTimeout(() => {
+        persistMemorySlot(activeLightboxIndex);
+      }, 400);
+    });
+
+    /* ==========================================================================
+       10. Event Delegation & Admin Settings Modal
+       ========================================================================== */
+    gridEl.addEventListener('click', (e) => {
+      const actionBtn = e.target.closest('[data-action]');
+      if (!actionBtn) return;
+
+      const action = actionBtn.dataset.action;
+      const idx = parseInt(actionBtn.dataset.idx, 10);
+
+      if (action === 'play-voice') {
+        playMemoryVoice(idx);
+      } else if (action === 'record-voice') {
+        openVoiceModal(idx);
+      } else if (action === 'open-lightbox') {
+        openLightbox(idx);
+      }
+    });
+
+    gridEl.addEventListener('change', async (e) => {
+      if (currentUserRole !== 'admin') return;
+      if (!e.target.classList.contains('single-photo-input')) return;
+      const file = e.target.files[0];
+      const idx = parseInt(e.target.dataset.uploadIdx, 10);
+      if (!file) return;
+
+      showToast('جاري إضافة الصورة...');
+      const compressed = await compressImageFile(file);
+      memories[idx].image = compressed;
+      await persistMemorySlot(idx);
+      renderPolaroids();
+      showToast(`تمت إضافة الصورة #${idx + 1} بنجاح ♥`);
+    });
+
+    gridEl.addEventListener('blur', async (e) => {
+      if (currentUserRole !== 'admin') return;
+      if (e.target.dataset.editCaption !== undefined) {
+        const idx = parseInt(e.target.dataset.editCaption, 10);
+        memories[idx].caption = e.target.textContent.trim() || DEFAULT_MEMORIES[idx].caption;
+        await persistMemorySlot(idx);
+      } else if (e.target.dataset.editDate !== undefined) {
+        const idx = parseInt(e.target.dataset.editDate, 10);
+        memories[idx].date = e.target.textContent.trim() || DEFAULT_MEMORIES[idx].date;
+        await persistMemorySlot(idx);
+      }
+    }, true);
+
+    document.getElementById('bulk-photo-input').addEventListener('change', async (e) => {
+      if (currentUserRole !== 'admin') return;
+      const files = Array.from(e.target.files).slice(0, TOTAL_MEMORIES);
+      if (!files.length) return;
+
+      showToast(`جاري تجهيز ${files.length} صورة...`);
+      for (let i = 0; i < files.length; i++) {
+        memories[i].image = await compressImageFile(files[i]);
+        await persistMemorySlot(i);
+      }
+      renderPolaroids();
+      showToast(`تم وضع ${files.length} صورة في الألبوم بنجاح ♥`);
+      e.target.value = '';
+    });
+
+    document.getElementById('bg-music-upload').addEventListener('change', (e) => {
+      if (currentUserRole !== 'admin') return;
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 900 * 1024) {
+        showToast('يفضل اختيار ملف صوتي أصغر من 900 كيلوبايت لضمان المزامنة السحابية');
+      }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        useCustomAudio = true;
+        customBgAudioEl.src = reader.result;
+        document.getElementById('music-track-title').textContent = file.name.replace(/\.[^/.]+$/, "");
+        document.getElementById('music-status-sub').textContent = 'أغنيتكم المختارة';
+        const musicPayload = { name: file.name, dataUrl: reader.result };
+        await saveLocal('customMusic', musicPayload);
+        if (firestoreDb && firebaseUser) {
+          try {
+            const musicDocRef = doc(firestoreDb, 'artifacts', appId, 'public', 'data', 'scrapbook_meta', 'music');
+            await setDoc(musicDocRef, musicPayload);
+          } catch (err) { console.warn('Music cloud sync skipped:', err); }
+        }
+        toggleBackgroundMusic(true);
+        showToast('تم تشغيل أغنيتكم الخاصة وحفظها في السحابة ♫');
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById('music-play-btn').addEventListener('click', () => {
+      toggleBackgroundMusic();
+    });
+
+    document.getElementById('music-volume').addEventListener('input', (e) => {
+      targetVolume = parseFloat(e.target.value);
+      setBackgroundMusicVolume(targetVolume, false);
+    });
+
+    document.getElementById('toggle-preview-btn').addEventListener('click', () => {
+      const isPreview = document.body.classList.toggle('preview-mode');
+      const icon = document.getElementById('preview-icon');
+      const text = document.getElementById('preview-text');
+      if (isPreview) {
+        icon.className = 'fa-solid fa-pen-to-square text-goldWarm';
+        text.textContent = 'العودة للتعديل';
+        showToast('تم تفعيل وضع المعاينة كما يظهر لها');
+      } else {
+        icon.className = 'fa-solid fa-eye text-roseDeep';
+        text.textContent = 'معاينة كمتفرج';
+      }
+      renderPolaroids();
+    });
+
+    const mainTitleEl = document.getElementById('album-main-title');
+    const dedicationEl = document.getElementById('album-dedication');
+
+    mainTitleEl.addEventListener('blur', async () => {
+      if (currentUserRole !== 'admin') return;
+      albumMeta.title = mainTitleEl.textContent.trim() || "معاً إلى الأبد";
+      await persistMetaAndComments();
+    });
+
+    dedicationEl.addEventListener('blur', async () => {
+      if (currentUserRole !== 'admin') return;
+      albumMeta.dedication = dedicationEl.textContent.trim() || "أجمل 20 ذكرى جمعت قلوبنا";
+      await persistMetaAndComments();
+    });
+
+    // Settings Modal Handlers
+    const settingsModal = document.getElementById('settings-modal');
+    document.getElementById('open-settings-btn').addEventListener('click', () => {
+      document.getElementById('set-admin-user').value = credentials.adminUser;
+      document.getElementById('set-admin-pass').value = credentials.adminPass;
+      document.getElementById('set-viewer-user').value = credentials.viewerUser;
+      document.getElementById('set-viewer-pass').value = credentials.viewerPass;
+      settingsModal.classList.remove('hidden');
+      settingsModal.classList.add('flex');
+    });
+
+    document.getElementById('close-settings-modal').addEventListener('click', () => {
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+    });
+
+    document.getElementById('credentials-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      credentials.adminUser = document.getElementById('set-admin-user').value.trim() || 'me';
+      credentials.adminPass = document.getElementById('set-admin-pass').value.trim() || '1234';
+      credentials.viewerUser = document.getElementById('set-viewer-user').value.trim() || 'her';
+      credentials.viewerPass = document.getElementById('set-viewer-pass').value.trim() || 'love';
+      await persistMetaAndComments();
+      settingsModal.classList.add('hidden');
+      settingsModal.classList.remove('flex');
+      showToast('تم حفظ بيانات الدخول الجديدة بنجاح');
+    });
+
+    const saveCloudBtn = document.getElementById('save-cloud-config-btn');
+    if (saveCloudBtn) {
+      saveCloudBtn.addEventListener('click', async () => {
+        const raw = document.getElementById('firebase-config-input').value.trim();
+        if (!raw) {
+          localStorage.removeItem('custom_firebase_config');
+          showToast('تم مسح إعدادات السحابة');
+          return;
+        }
+        try {
+          // Allow pasting either pure JSON or JS object snippet
+          const jsonMatch = raw.match(/\{[\s\S]*\}/);
+          const parsed = JSON.parse(jsonMatch ? jsonMatch[0] : raw);
+          if (!parsed.apiKey || !parsed.projectId) throw new Error('Invalid config');
+          localStorage.setItem('custom_firebase_config', JSON.stringify(parsed));
+          showToast('جاري الاتصال بقاعدة البيانات ومزامنة ذكرياتكم...');
+          await initCloudSync();
+          await persistMetaAndComments();
+          for (let i = 0; i < TOTAL_MEMORIES; i++) {
+            if (memories[i].image || memories[i].voiceDataUrl || memories[i].story) {
+              await persistMemorySlot(i);
+            }
+          }
+          showToast('تم الربط بنجاح! أي تعديل الآن سيظهر عندها فوراً ♥');
+        } catch (err) {
+          showToast('تأكد من نسخ كود JSON الصحيح لـ firebaseConfig');
+        }
+      });
+    }
+
+    let resetConfirmPending = false;
+    document.getElementById('reset-album-btn').addEventListener('click', async () => {
+      if (!resetConfirmPending) {
+        resetConfirmPending = true;
+        showToast('اضغط مرة أخرى لتأكيد مسح الصور وإعادة الألبوم');
+        setTimeout(() => { resetConfirmPending = false; }, 4000);
+        return;
+      }
+      resetConfirmPending = false;
+      memories = DEFAULT_MEMORIES.map(m => ({ ...m, image: null, voiceDataUrl: null }));
+      for (let i = 0; i < TOTAL_MEMORIES; i++) {
+        await persistMemorySlot(i);
+      }
+      renderPolaroids();
+      showToast('تمت إعادة ضبط الألبوم');
+    });
+
+    /* ==========================================================================
+       11. Utilities & Initialization
+       ========================================================================== */
+    let toastTimeout = null;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.querySelector('span').textContent = msg;
+      box.classList.remove('opacity-0', 'translate-y-4');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        box.classList.add('opacity-0', 'translate-y-4');
+      }, 3000);
+    }
+
+    function spawnFloatingHearts() {
+      const layer = document.getElementById('floating-hearts-layer');
+      if (!layer) return;
+      const symbols = ['♥', '♡', '✦'];
+      for (let i = 0; i < 12; i++) {
+        const el = document.createElement('span');
+        el.className = 'floating-heart text-roseSoft/40 select-none';
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 96}%`;
+        el.style.fontSize = `${12 + Math.random() * 14}px`;
+        el.style.animationDuration = `${14 + Math.random() * 14}s`;
+        el.style.animationDelay = `${Math.random() * 10}s`;
+        layer.appendChild(el);
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      spawnFloatingHearts();
+
+      try {
+        await initIDB();
+        const savedMemories = await loadLocal('memories');
+        const savedMeta = await loadLocal('albumMeta');
+        const savedCreds = await loadLocal('credentials');
+        const savedComments = await loadLocal('comments');
+        const savedMusic = await loadLocal('customMusic');
+
+        if (savedMemories && Array.isArray(savedMemories) && savedMemories.length === TOTAL_MEMORIES) {
+          memories = savedMemories;
+        } else {
+          memories = DEFAULT_MEMORIES.map(m => ({ ...m, image: null, voiceDataUrl: null }));
+        }
+
+        if (savedMeta) {
+          albumMeta = savedMeta;
+          mainTitleEl.textContent = albumMeta.title;
+          dedicationEl.textContent = albumMeta.dedication;
+          document.getElementById('intro-title').textContent = albumMeta.title;
+        }
+
+        if (savedCreds) {
+          credentials = { ...credentials, ...savedCreds };
+        }
+
+        if (Array.isArray(savedComments)) {
+          comments = savedComments;
+        }
+
+        if (savedMusic && savedMusic.dataUrl) {
+          useCustomAudio = true;
+          customBgAudioEl.src = savedMusic.dataUrl;
+          document.getElementById('music-track-title').textContent = savedMusic.name.replace(/\.[^/.]+$/, "");
+          document.getElementById('music-status-sub').textContent = 'أغنيتكم المختارة';
+        }
+      } catch (err) {
+        memories = DEFAULT_MEMORIES.map(m => ({ ...m, image: null, voiceDataUrl: null }));
+      }
+
+      renderPolaroids();
+      renderComments();
+      await initCloudSync();
+    });
+  </script>
+</body>
+</html>
